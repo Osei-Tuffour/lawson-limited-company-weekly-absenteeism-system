@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absenteeism Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LAWSON LIMITED COMPANY</h1>
+    <p>Weekly Absenteeism</p>
+  </header>
+
+  <div class="container">
+    <h2>Supervisor Weekly Setup</h2>
+    <form id="weekForm">
+      <div class="int">
+
+        <!-- Week Number removed as requested -->
+        <input type="text" id="supervisor" placeholder="Supervisor Name" required>
+        <input type="text" id="department" placeholder="Department" required>
+        <input type="text" id="groupNumber" placeholder="Group Number" required>
+      <div class="wks">
+        <label for="Weekstart">Week starting</label>
+        <input type="date" id="weekStart" required>
+      </div>
+      <div class="wke">
+        <label for="weekend">Week ending</label>
+        <input type="date" id="weekEnd" required>
+      </div>
+      </div>
+      <button type="submit">Set Week</button>
+    </form>
+
+    <h3>View Past Weeks</h3>
+    <form id="viewWeekForm">
+      <select id="weekSelector"></select>
+      <button type="submit">View Selected Week</button>
+      <button type="button" onclick="deleteSelectedWeek()" style="background:#dc3545">Delete Selected Week</button>
+    </form>
+
+    <h2>Record Daily Absenteeism</h2>
+    <form id="absenteeForm">
+      <div class="int">
+        <input type="text" id="employee" placeholder="Employee Name" required>
+        <label for="absenceDate">Absence Date (optional):</label>
+        <input type="date" id="absenceDate">
+        <label for="daysAbsent">Number of Days Absent:</label>
+        <input type="number" id="daysAbsent" min="0" max="7" required>
+        <textarea id="remarks" placeholder="Remarks (comma-separated for each day)" rows="2"></textarea>
+      </div>
+  <button type="submit">Add Record</button>
+    </form>
+
+    <h2>Weekly Absenteeism Records</h2>
+    <table id="recordsTable">
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Days Absent</th>
+          <th>Remarks</th>
+          <th>Update</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="actions">
+      <button onclick="generatePDF()">Generate Weekly Report (PDF)</button>
+      <button onclick="clearData()" style="background:#dc3545">Clear Weekly Data</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
